@@ -1,50 +1,71 @@
 package com.example.contadordeclicks;
 
-import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-
-import java.util.Random;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-
-    Button prev, next;
-    ImageView imageV;
-    int image [] = new int []{R.drawable.cachorro,R.drawable.happy,R.drawable.patinho,R.drawable.porquinho};
-    int pos=0;
-
+    ImageView imgResult;
+    Button botao;
+    EditText peso,altura;
+    TextView classif,result;
+    double nPeso,nAltura,IMC;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        next = findViewById(R.id.bNext);
-        prev = findViewById(R.id.bPrev);
-        imageV = findViewById(R.id.imageView);
 
-        next.setOnClickListener( v -> {
-            pos++;
-            if (pos>= image.length) {
-                pos=0;
+        imgResult = findViewById(R.id.imageView);
+        imgResult.setImageResource(R.drawable.perfil);
+
+        botao = findViewById(R.id.button);
+        botao.setOnClickListener(v -> {
+            peso = findViewById(R.id.etPeso);
+            altura = findViewById(R.id.etAltura);
+            result = findViewById(R.id.tResult);
+            classif = findViewById(R.id.tClass);
+            nPeso = Double.parseDouble(peso.getText().toString());
+            nAltura = Double.parseDouble(altura.getText().toString());
+
+            IMC = nPeso / (nAltura * nAltura);
+
+            result.setText(String.format("IMC: %.2f", IMC));
+
+            if (IMC < 18.5) {
+                classif.setText("Abaixo do peso");
+                imgResult.setImageResource(R.drawable.abaixopeso);
+                return;
             }
-            imageV.setImageResource(image[pos]);
-        });
-        prev.setOnClickListener( v -> {
-            pos--;
-            if (pos < 0) {
-                pos = image.length - 1;
+            if (IMC < 25) {
+                classif.setText("Peso normal");
+                imgResult.setImageResource(R.drawable.normal);
+                return;
             }
-            imageV.setImageResource(image[pos]);
+            if (IMC < 30) {
+                classif.setText("Sobrepeso");
+                imgResult.setImageResource(R.drawable.sobrepeso);
+                return;
+            }
+            if (IMC < 35) {
+                classif.setText("Obesidade grau 1");
+                imgResult.setImageResource(R.drawable.obesidade1);
+                return;
+            }
+            if (IMC < 40) {
+                classif.setText("Obesidade grau 2");
+                imgResult.setImageResource(R.drawable.obesidade2);
+                return;
+            }
+            classif.setText("Obesidade grau 3");
+            imgResult.setImageResource(R.drawable.obesidade3);
         });
-    }
-    @Override
-    protected void onResume() {
-        super.onResume();
-        imageV.setImageResource(image[0]);
     }
 }
