@@ -3,6 +3,7 @@ package com.example.contadordeclicks;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -11,15 +12,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.Random;
+
 
 public class MainActivity extends AppCompatActivity {
-
-    TextView tContador;
-    Button button;
-    int contador = 0;
-
+    EditText min,max;
+    TextView resultado;
+    Button sort;
+    int nMax,nMin,nResultado;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
 
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
@@ -29,16 +32,18 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        sort = findViewById(R.id.bSort);
+        resultado = findViewById(R.id.tResultado);
+        min = findViewById(R.id.etMin);
+        max = findViewById(R.id.etMax);
 
-        button = findViewById(R.id.button);
-        tContador = findViewById(R.id.tContador);
-        tContador.setText(String.valueOf(contador));
-        button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                contador++;
-                tContador.setText(String.valueOf(contador));
-            }
+        sort.setOnClickListener(v -> {
+            nMin = Integer.parseInt(min.getText().toString());
+            nMax = Integer.parseInt(max.getText().toString());
+            nResultado = new Random().nextInt((nMax - nMin)+1)+nMin;
+
+            resultado.setText("Resultado: " + nResultado);
         });
+
     }
 }
