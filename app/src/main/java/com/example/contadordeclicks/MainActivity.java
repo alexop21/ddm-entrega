@@ -1,49 +1,50 @@
 package com.example.contadordeclicks;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.util.Random;
 
-
 public class MainActivity extends AppCompatActivity {
-    EditText min,max;
-    TextView resultado;
-    Button sort;
-    int nMax,nMin,nResultado;
+
+    Button prev, next;
+    ImageView imageV;
+    int image [] = new int []{R.drawable.cachorro,R.drawable.happy,R.drawable.patinho,R.drawable.porquinho};
+    int pos=0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
 
-
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        next = findViewById(R.id.bNext);
+        prev = findViewById(R.id.bPrev);
+        imageV = findViewById(R.id.imageView);
+
+        next.setOnClickListener( v -> {
+            pos++;
+            if (pos>= image.length) {
+                pos=0;
+            }
+            imageV.setImageResource(image[pos]);
         });
-        sort = findViewById(R.id.bSort);
-        resultado = findViewById(R.id.tResultado);
-        min = findViewById(R.id.etMin);
-        max = findViewById(R.id.etMax);
-
-        sort.setOnClickListener(v -> {
-            nMin = Integer.parseInt(min.getText().toString());
-            nMax = Integer.parseInt(max.getText().toString());
-            nResultado = new Random().nextInt((nMax - nMin)+1)+nMin;
-
-            resultado.setText("Resultado: " + nResultado);
+        prev.setOnClickListener( v -> {
+            pos--;
+            if (pos < 0) {
+                pos = image.length - 1;
+            }
+            imageV.setImageResource(image[pos]);
         });
-
+    }
+    @Override
+    protected void onResume() {
+        super.onResume();
+        imageV.setImageResource(image[0]);
     }
 }

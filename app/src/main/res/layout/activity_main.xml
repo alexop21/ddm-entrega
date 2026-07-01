@@ -9,62 +9,37 @@
     tools:layout_editor_absoluteX="-146dp"
     tools:layout_editor_absoluteY="10dp">
 
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Escolha dois números para sortear"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@+id/tResultado"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <EditText
-        android:id="@+id/etMin"
-        android:layout_width="97dp"
-        android:layout_height="42dp"
-        android:ems="10"
-        android:hint="Min"
-        android:inputType="text"
-        app:layout_constraintBottom_toTopOf="@+id/tResultado"
-        app:layout_constraintEnd_toStartOf="@+id/etMax"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView" />
-
-    <EditText
-        android:id="@+id/etMax"
-        android:layout_width="97dp"
-        android:layout_height="42dp"
-        android:ems="10"
-        android:hint="Max"
-        android:inputType="text"
-        app:layout_constraintBottom_toTopOf="@+id/tResultado"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toEndOf="@+id/etMin"
-        app:layout_constraintTop_toBottomOf="@+id/textView" />
-
-    <TextView
-        android:id="@+id/tResultado"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="0"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="159dp"
+        android:layout_height="245dp"
+        app:layout_constraintBottom_toTopOf="@+id/bPrev"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.585" />
+        app:srcCompat="@drawable/cachorro" />
 
     <Button
-        android:id="@+id/bSort"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Sorteia"
+        android:id="@+id/bPrev"
+        android:layout_width="90dp"
+        android:layout_height="53dp"
+        android:text="Prev"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/bNext"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.58" />
+
+    <Button
+        android:id="@+id/bNext"
+        android:layout_width="91dp"
+        android:layout_height="53dp"
+        android:text="Next"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/bPrev"
+        app:layout_constraintTop_toBottomOf="@+id/imageView"
+        app:layout_constraintVertical_bias="0.212" />
 </androidx.constraintlayout.widget.ConstraintLayout>
