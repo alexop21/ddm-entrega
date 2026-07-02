@@ -34,7 +34,6 @@ public class DesenhoView extends View {
         if (event.getAction() == MotionEvent.ACTION_DOWN) {
             Path novoPath = new Path();
             novoPath.moveTo(event.getX(), event.getY());
-
             Paint novoPaint = new Paint();
             novoPaint.setColor(corAtual);
             novoPaint.setStyle(Paint.Style.STROKE);
