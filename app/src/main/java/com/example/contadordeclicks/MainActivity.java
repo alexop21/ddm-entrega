@@ -1,32 +1,37 @@
 package com.example.contadordeclicks;
 
-import android.graphics.Color;
+import android.database.Cursor;
 import android.os.Bundle;
-import android.widget.Button;
-import android.widget.ImageButton;
-import androidx.activity.EdgeToEdge;
+import android.widget.ListView;
+import android.widget.SimpleCursorAdapter;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
-    ImageButton azul;
-    ImageButton vermelho;
-    Button limpar;
-    DesenhoView desenho;
+    private ControlNote controller;
+    private ListView listView;
+    Cursor cursor;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        desenho = findViewById(R.id.desenhoView);
-        limpar = findViewById(R.id.button);
-        limpar.setOnClickListener(v -> desenho.limpar());
-        azul = findViewById(R.id.botaoazul);
-        azul.setOnClickListener(v -> desenho.setCor(Color.BLUE));
-        vermelho = findViewById(R.id.botaovermelho);
-        vermelho.setOnClickListener(v -> desenho.setCor(Color.RED));
+        controller = new ControlNote(this);
+        listView = findViewById(R.id.listView);
+        cursor = controller.list();
+        if (cursor.getCount() == 0) {
+            controller.registerNote(new Note(0, "Primeira Nota", "Texto de teste"));
+        }
+
+        showNotes();
+    }
+
+    private void showNotes() {
+        cursor = controller.list();
+        String[] de = {"title"};
+        int[] para = {android.R.id.text1};
+
+        SimpleCursorAdapter adapter = new SimpleCursorAdapter(
+                this, android.R.layout.simple_list_item_1, cursor, de, para, 0);
+        listView.setAdapter(adapter);
     }
 }
